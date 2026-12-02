@@ -32,14 +32,16 @@ Deactivate when finished:
 
    deactivate
 
-2. Install with conda
-^^^^^^^^^^^^^^^^^^^^^
+2. Install in a conda environment
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Create an environment with Python 3.12 or newer and install orthosnap with pip:
 
 .. code-block:: shell
 
-   conda install -c jlsteenwyk orthosnap
-
-More details: https://anaconda.org/JLSteenwyk/orthosnap
+   conda create -n orthosnap python=3.12
+   conda activate orthosnap
+   pip install orthosnap
 
 3. Install from source
 ^^^^^^^^^^^^^^^^^^^^^^

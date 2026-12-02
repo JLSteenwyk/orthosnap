@@ -82,6 +82,11 @@
 <p>Major changes to OrthoSNAP are summarized here.</p>
 <p><strong>Unreleased</strong>
 - orthosnap now requires Python 3.12 or newer and is tested on Python 3.12–3.15.</p>
+<p><strong>1.7.0</strong>
+- Faster subgroup extraction on large and highly unbalanced trees, using an index of each subtree’s tips and taxa instead of repeated traversals.
+- Parsed FASTA and tree inputs are reused across a run, including bootstrap trees, instead of being read again.
+- Consensus trees (<cite>–consensus-trees</cite>) are built from copies of only the needed part of the tree instead of deep copies of the whole tree.
+- Added a deterministic performance benchmark (<cite>benchmarks/benchmark_performance.py</cite>), with results in <cite>benchmarks/README.md</cite>.</p>
 <p><strong>1.6.0</strong>
 - Added batch manifest mode (<cite>–manifest</cite>) for running multiple orthogroups from one TSV/CSV.
 - Added input preflight and dry-run validation mode (<cite>–validate-only</cite>).
