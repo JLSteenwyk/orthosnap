@@ -89,14 +89,15 @@ source .venv/bin/activate
 make install
 ```
 
-### Install with conda
+### Install in a conda environment
+
+Create an environment with Python 3.12 or newer and install orthosnap with pip:
 
 ```shell
-conda install -c jlsteenwyk orthosnap
+conda create -n orthosnap python=3.12
+conda activate orthosnap
+pip install orthosnap
 ```
-
-Conda package details:
-https://anaconda.org/jlsteenwyk/orthosnap
 
 ## Quick start
 
