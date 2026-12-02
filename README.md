@@ -22,6 +22,9 @@
         <a href="https://bsky.app/profile/jlsteenwyk.bsky.social" target="_blank" rel="noopener noreferrer">
           <img src="https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff">
         </a>
+        <a href="https://x.com/jlsteenwyk" target="_blank" rel="noopener noreferrer">
+          <img src="https://img.shields.io/badge/%40jlsteenwyk-000?logo=x&amp;logoColor=fff" alt="@jlsteenwyk on X">
+        </a>
         <br />
         <a href="https://pepy.tech/badge/orthosnap">
           <img src="https://static.pepy.tech/personalized-badge/orthosnap?period=total&units=international_system&left_color=grey&right_color=blue&left_text=PyPi%20Downloads">
@@ -29,8 +32,8 @@
         <a href="https://lbesson.mit-license.org/" alt="License">
             <img src="https://img.shields.io/badge/License-MIT-blue.svg">
         </a>
-        <a href="https://pypi.org/project/orthosnap/" alt="PyPI - Python Version">
-            <img src="https://img.shields.io/pypi/pyversions/orthosnap">
+        <a href="https://github.com/JLSteenwyk/orthosnap/actions/workflows/ci.yml">
+            <img src="https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue" alt="Supported Python versions: 3.12, 3.13, 3.14, and 3.15">
         </a>
         <a href="https://jlsteenwyk.com/publication_pdfs/2022_Steenwyk_etal_PLoS_Biology.pdf">
           <img src="https://zenodo.org/badge/DOI/10.1371/journal.pbio.3001827.svg">
