@@ -17,8 +17,3 @@ Write concise, present-tense commit messages (e.g., `add delimiter argument`) an
 
 ## Environment & Documentation Tips
 Use `requirements.txt` for runtime and packaging deps (supports CPython 3.9 through 3.13) and install doc tooling via `pipenv` inside `docs/` when updating the Sphinx site (`cd docs && pipenv run make html`). Avoid checking in files under `docs/_build/` or temporary trees left by integration tests.
-
-## Performance Improvements In Progress
-- Replace whole-tree `copy.deepcopy` calls in `orthosnap/orthosnap.py` with subtree-level cloning so we only touch the relevant clade per iteration.
-- Precompute a parent lookup for tip nodes to let `get_subtree_tips` reuse cached structure instead of copying the tree for every duplicate gene check.
-- Track `assigned_tips` as a set throughout execution to skip repeated list-to-set conversions while filtering already-handled sequences.

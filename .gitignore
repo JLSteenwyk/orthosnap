@@ -151,3 +151,6 @@ audits/
 
 # social media content
 social_content/
+
+# macOS
+.DS_Store

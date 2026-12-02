@@ -5,6 +5,5 @@ coverage:
   range: "70...95"
 ignore:
   - "tests"
-  - "orthosnap-runner.py"
   - "setup.py"
   - "orthosnap/__main__.py"
