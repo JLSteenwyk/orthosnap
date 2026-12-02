@@ -6,6 +6,9 @@ Change log
 
 Major changes to OrthoSNAP are summarized here.
 
+**Unreleased**
+- orthosnap now requires Python 3.12 or newer and is tested on Python 3.12–3.15.
+
 **1.6.0**
 - Added batch manifest mode (`--manifest`) for running multiple orthogroups from one TSV/CSV.
 - Added input preflight and dry-run validation mode (`--validate-only`).
