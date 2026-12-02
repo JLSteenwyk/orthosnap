@@ -1,11 +1,38 @@
 import pytest
 from pathlib import Path
 
+from Bio import Phylo
+
 from orthosnap.helper import InparalogToKeep
 from orthosnap.orthosnap import execute, main
 
 
 here = Path(__file__)
+
+
+def _tree_summary(path):
+    tree = Phylo.read(path, "newick")
+    tips = frozenset(tip.name for tip in tree.get_terminals())
+    first = min(tips)
+    clades = {}
+    for clade in tree.find_clades():
+        members = frozenset(tip.name for tip in clade.get_terminals())
+        if members == tips:
+            continue
+        side = members if first not in members else tips - members
+        clades[side] = (clade.confidence, round(clade.branch_length or 0.0, 5))
+    return clades
+
+
+def _snap_outputs(directory, prefix, n_groups):
+    """Map each subgroup's sorted FASTA headers to its FASTA text and tree."""
+    outputs = {}
+    for index in range(n_groups):
+        fasta = Path(directory) / f"{prefix}.{index}.fa"
+        text = fasta.read_text()
+        headers = tuple(sorted(line for line in text.splitlines() if line.startswith(">")))
+        outputs[headers] = (text, _tree_summary(fasta.with_suffix(".tre")))
+    return outputs
 
 
 @pytest.mark.integration
@@ -353,145 +380,16 @@ class TestIntegration(object):
         )
         execute(**kwargs)
 
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.0.fa",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.0.fa",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.1.fa",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.1.fa",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.2.fa",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.2.fa",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.3.fa",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.3.fa",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.4.fa",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.4.fa",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.0.tre",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.0.tre",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.1.tre",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.1.tre",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.2.tre",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.2.tre",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.3.tre",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.3.tre",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
-
-        with open(
-            f"{here.parent.parent}/expected/test_snap_trees_argument/OG0000010.renamed.fa.mafft.clipkit.orthosnap.4.tre",
-            "r",
-        ) as expected:
-            expected_content = expected.read()
-
-        with open(
-            f"{here.parent.parent}/samples/OG0000010.renamed.fa.mafft.clipkit.orthosnap.4.tre",
-            "r",
-        ) as out_file:
-            output_content = out_file.read()
-
-        assert expected_content == output_content
+        # Biopython 1.88 numbers the subgroups in a different order and writes
+        # branch lengths at full precision, so match each subgroup by its
+        # sequences and compare trees by topology, support, and branch lengths.
+        prefix = "OG0000010.renamed.fa.mafft.clipkit.orthosnap"
+        expected = _snap_outputs(
+            here.parent.parent / "expected" / "test_snap_trees_argument", prefix, 5
+        )
+        output = _snap_outputs(here.parent.parent / "samples", prefix, 5)
+        assert len(expected) == 5
+        assert expected == output
 
     def test_rooted_argument(self):
         """"""
