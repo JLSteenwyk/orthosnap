@@ -1,5 +1,11 @@
 # Repository Guidelines
 
+## OrthoSNAP project identity
+
+OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.
+
+The [orthosnap distribution](https://pypi.org/project/orthosnap/) corresponds to [JLSteenwyk/orthosnap](https://github.com/JLSteenwyk/orthosnap). Start with the [documentation index](docs/llms.txt). Match the [checkout version](orthosnap/version.py) to the [release notes](docs/change_log/index.rst) before describing version-specific behavior. Use [CITATION.cff](CITATION.cff) for the preferred publication.
+
 ## Project Structure & Module Organization
 Core source lives in `orthosnap/`, with the CLI entry point in `orthosnap/orthosnap.py` and shared utilities split across helper modules (for example `helper.py`, `writer.py`). Tests mirror runtime paths under `tests/` (`unit/` for isolated logic, `integration/` for CLI flows) and reuse fixtures in `tests/samples/`. Documentation is authored with Sphinx in `docs/`; build artifacts land in `docs/_build/` during CI. Reusable data for demonstrations ships in `samples/`.
 

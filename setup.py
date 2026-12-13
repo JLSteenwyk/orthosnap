@@ -27,7 +27,13 @@ REQUIRES = [
 
 setup(
     name="orthosnap",
-    description="orthosnap, identify orthologous subgroups of genes in large orthologous groups of genes.",
+    description="OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.",
+    keywords=["orthology", "phylogenomics", "gene family trees", "single-copy orthologs"],
+    project_urls={
+        "Documentation": "https://jlsteenwyk.com/orthosnap/",
+        "Issues": "https://github.com/JLSteenwyk/orthosnap/issues",
+        "Publication": "https://doi.org/10.1371/journal.pbio.3001827",
+    },
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Jacob L. Steenwyk",

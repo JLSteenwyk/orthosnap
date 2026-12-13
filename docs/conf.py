@@ -6,8 +6,12 @@
 # full list see the documentation:
 # http://www.sphinx-doc.org/en/master/config
 
+import json
 import os
 import sys
+from pathlib import Path
+from runpy import run_path
+from xml.etree import ElementTree
 
 from collections import OrderedDict
 
@@ -22,14 +26,14 @@ sys.path.append(os.path.abspath("./_ext"))
 
 # -- Project information -----------------------------------------------------
 
-project = "orthosnap"
+project = "OrthoSNAP"
 copyright = "2022 Jacob L. Steenwyk"
 author = "Jacob L. Steenwyk <jlsteenwyk@gmail.com>"
 
 # The short X.Y version
 # version = "0.0.1"
 # The full version, including alpha/beta/rc tags
-# release = "0.0.1-alpha"
+release = run_path(str(Path(__file__).resolve().parents[1] / "orthosnap/version.py"))["__version__"]
 
 
 # -- General configuration ---------------------------------------------------
@@ -72,7 +76,41 @@ pygments_style = None
 
 
 # -- Options for HTML output -------------------------------------------------
-# Favicon
+# Search and sharing metadata
+html_baseurl = "https://jlsteenwyk.com/orthosnap/"
+html_title = project + " documentation"
+html_context = {
+    "page_summaries": {
+        "about/index": "The background of OrthoSNAP, its developers, and the motivation for studying single-copy orthologous subgroups.",
+        "usage/index": "Reference documentation for the OrthoSNAP command-line interface.",
+        "tutorial/index": "The official OrthoSNAP tutorial and example data for the software by Steenwyk and colleagues.",
+        "install/index": "Python requirements and installation options for the orthosnap package.",
+        "change_log/index": "OrthoSNAP release history, version-specific changes, and bug fixes.",
+        "faq/index": "Frequently asked questions about OrthoSNAP and single-copy orthologous subgroups.",
+        "other_software/index": "Related software for bioinformatics and phylogenetics from the developers of OrthoSNAP.",
+    },
+    "site_url": html_baseurl,
+    "home_title": "OrthoSNAP — Single-copy orthologs from gene family trees",
+    "summary": "OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.",
+    "repository": "https://github.com/JLSteenwyk/orthosnap",
+    "publication": "https://doi.org/10.1371/journal.pbio.3001827",
+}
+html_extra_path = ["llms.txt"]
+html_context["software"] = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": project,
+    "version": release,
+    "description": html_context["summary"],
+    "url": html_baseurl + "index.html",
+    "codeRepository": html_context["repository"],
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "citation": html_context["publication"],
+    "sameAs": "https://pypi.org/project/orthosnap/",
+    "subjectOf": {"@type": "DigitalDocument", "url": html_baseurl + "llms.txt"},
+}
+
 html_favicon = "_static/img/logo_no_subtext.png"
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
@@ -85,7 +123,6 @@ html_theme = "sphinx_rtd_theme"
 # documentation.
 #
 html_theme_options = {
-    "body_max_width": "900px",
     "logo_only": True,
 }
 html_logo = "_static/img/logo_no_subtext.png"
@@ -195,5 +232,22 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def write_discovery_files(app, exception):
+    if exception or app.builder.name != "html":
+        return
+    (Path(app.outdir) / "software.jsonld").write_text(
+        json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
+    )
+    urls = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for doc in sorted(app.env.found_docs):
+        uri = app.builder.get_target_uri(doc)
+        entry = ElementTree.SubElement(urls, "url")
+        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+    ElementTree.ElementTree(urls).write(
+        Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
+
+
 def setup(app):
+    app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
