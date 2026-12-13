@@ -9,6 +9,8 @@
 - [Steenwyk et al. (2022), PLOS Biology](https://doi.org/10.1371/journal.pbio.3001827)
 - [Agent guide](https://github.com/JLSteenwyk/orthosnap/blob/master/AGENTS.md)
 - [Versioned software metadata](https://jlsteenwyk.com/orthosnap/software.jsonld)
+- [Citation metadata for OrthoSNAP](https://jlsteenwyk.com/orthosnap/CITATION.cff)
+- [OrthoSNAP and orthofisher compared](https://jlsteenwyk.com/orthosnap/other_software/)
 
 ## Documentation
 
