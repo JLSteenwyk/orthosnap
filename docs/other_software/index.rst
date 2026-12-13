@@ -1,81 +1,67 @@
-Other software
-==============
+.. _other_software:
 
-We are grateful that you are exploring our software! If this software is of interest 
-to you, our other software will likely be too. Please see other software below.
+OrthoSNAP and orthofisher compared
+==================================
 
-|
+OrthoSNAP identifies single-copy subgroups within gene family trees. The name
+SNAP-OG refers to one of these subgroups. The related tool orthofisher describes
+gene family membership and copy number across proteomes.
 
-ClipKIT
--------
-|ClipKIT|
+Is a SNAP-OG the entire gene family?
+------------------------------------
 
-A multiple sequence alignment trimming software for accurate phylogenomic inference
+A SNAP-OG can be one part of a larger family. A species may have several copies in
+the family as a whole and only one in a particular subgroup. The OrthoSNAP paper
+describes this distinction.
 
-`Publication PDF <https://jlsteenwyk.com/publication_pdfs/2019_Steenwyk_and_Rokas_BMC_Research_Notes.pdf>`_;
-`Documentation <https://jlsteenwyk.com/ClipKIT/>`_;
-`Source code <https://github.com/JLSteenwyk/ClipKIT>`_
+Which paper should I cite?
+--------------------------
 
-.. |ClipKIT| image:: ../_static/img/clipkit_logo.jpg
-   :width: 50%
+Cite the paper for each tool you used and report its software version.
+The links below lead to the project documentation and original articles.
 
-|
+.. _related-orthosnap:
 
-PhyKIT
-------
-|PhyKIT|
+:doc:`OrthoSNAP </index>`
+   Single-copy subgroups within gene family trees.
+   `Steenwyk et al. (2022), PLOS Biology <https://doi.org/10.1371/journal.pbio.3001827>`__
 
-A broadly applicable command line toolkit with 30 (and counting) functions for analyzing
-and processing phylogenetic trees and multiple sequence alignments.
+.. _orthofisher:
 
-`Advanced access article <https://academic.oup.com/bioinformatics/advance-article-abstract/doi/10.1093/bioinformatics/btab096/6131675>`_;
-`Documentation <https://jlsteenwyk.com/PhyKIT/>`_;
-`Source code <https://github.com/JLSteenwyk/PhyKIT>`_
+`orthofisher <https://jlsteenwyk.com/orthofisher/>`__
+   Gene identification and family copy number across proteomes.
+   `Steenwyk and Rokas (2021), G3 Genes|Genomes|Genetics <https://doi.org/10.1093/g3journal/jkab250>`__
 
-.. |PhyKIT| image:: ../_static/img/phykit_logo.png
-   :width: 50%
+.. _phykit:
 
-|
+`PhyKIT <https://jlsteenwyk.com/PhyKIT/>`__
+   Alignment statistics, phylogenetic trees, and trait evolution.
+   `Steenwyk et al. (2021), Bioinformatics <https://doi.org/10.1093/bioinformatics/btab096>`__
 
-orthofisher
------------
-|orthofisher|
+.. _clipkit:
 
-automated extraction of protein sequences from proteomes using profile Hidden Markov Models
+`ClipKIT <https://jlsteenwyk.com/ClipKIT/>`__
+   Multiple sequence alignment trimming.
+   `Steenwyk et al. (2020), PLOS Biology <https://doi.org/10.1371/journal.pbio.3001007>`__
 
-`Documentation <https://jlsteenwyk.com/orthofisher/>`_;
-`Source code <https://github.com/JLSteenwyk/orthofisher>`_
+.. _related-biokit:
 
-.. |orthofisher| image:: ../_static/img/orthofisher_full_logo.jpg
-   :width: 50%
+`BioKIT <https://jlsteenwyk.com/BioKIT/>`__
+   Molecular sequences, reads, and genome assemblies.
+   `Steenwyk et al. (2022), Genetics <https://doi.org/10.1093/genetics/iyac079>`__
 
-|
+Other projects
+--------------
 
-treehouse
----------
+.. _treehouse:
 
-|treehouse|
+`treehouse <https://github.com/JLSteenwyk/treehouse>`__ is a graphical tool
+for pruning phylogenies. See the
+`treehouse paper <https://jlsteenwyk.com/publication_pdfs/2019_Steenwyk_and_Rokas_BMC_Research_Notes.pdf>`__.
 
-prune user inputted phylogenies or phylogenies in our database using an intuitive graphical
-user interface.
+.. _ggpubfigs:
 
-`Publication PDF <https://jlsteenwyk.com/publication_pdfs/2019_Steenwyk_and_Rokas_BMC_Research_Notes.pdf>`_;
-`Source code <https://github.com/JLSteenwyk/treehouse>`_
+`ggpubfigs <https://github.com/JLSteenwyk/ggpubfigs>`__ provides ggplot2
+themes and color palettes. See its `Zenodo record <https://zenodo.org/records/4126988>`__.
 
-.. |treehouse| image:: ../_static/img/treehouse_logo.png
-   :width: 50%
-
-|
-
-ggpubfigs
----------
-
-|ggpubfigs|
-
-create publication ready figures that are colorblind friendly using our collection of ggplot2 themes
-
-`Zenodo record <https://zenodo.org/record/4126988#.YCK_2ZNKhlc>`_;
-`Source code <https://github.com/JLSteenwyk/ggpubfigs>`_
-
-.. |ggpubfigs| image:: ../_static/img/ggpubfigs_logo.png
-   :width: 50%
+Browse the `full software directory <https://jlsteenwyk.com/software.html>`__.

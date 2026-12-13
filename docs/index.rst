@@ -50,6 +50,10 @@ Citation
 Steenwyk et al. (2022). *OrthoSNAP: A tree splitting and pruning algorithm for retrieving single-copy orthologs from gene family trees*.
 PLOS Biology. `doi:10.1371/journal.pbio.3001827 <https://doi.org/10.1371/journal.pbio.3001827>`_.
 
+The documentation covers OrthoSNAP |release|. Report the version you used.
+`Download citation metadata (CFF) <https://jlsteenwyk.com/orthosnap/CITATION.cff>`__
+or :doc:`compare related tools and their papers <other_software/index>`.
+
 .. toctree::
    :caption: Get started
    :hidden:
@@ -70,4 +74,4 @@ PLOS Biology. `doi:10.1371/journal.pbio.3001827 <https://doi.org/10.1371/journal
 
    about/index
    Release notes <change_log/index>
-   other_software/index
+   Compare tools <other_software/index>

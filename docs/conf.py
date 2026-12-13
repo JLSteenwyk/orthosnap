@@ -81,13 +81,13 @@ html_baseurl = "https://jlsteenwyk.com/orthosnap/"
 html_title = project + " documentation"
 html_context = {
     "page_summaries": {
+        "other_software/index": "What is a SNAP-OG? Compare the OrthoSNAP and orthofisher papers and distinguish single-copy subgroups from gene family copy numbers.",
         "about/index": "The background of OrthoSNAP, its developers, and the motivation for studying single-copy orthologous subgroups.",
         "usage/index": "Reference documentation for the OrthoSNAP command-line interface.",
         "tutorial/index": "The official OrthoSNAP tutorial and example data for the software by Steenwyk and colleagues.",
         "install/index": "Python requirements and installation options for the orthosnap package.",
         "change_log/index": "OrthoSNAP release history, version-specific changes, and bug fixes.",
         "faq/index": "Frequently asked questions about OrthoSNAP and single-copy orthologous subgroups.",
-        "other_software/index": "Related software for bioinformatics and phylogenetics from the developers of OrthoSNAP.",
     },
     "site_url": html_baseurl,
     "home_title": "OrthoSNAP — Single-copy orthologs from gene family trees",
@@ -99,6 +99,7 @@ html_extra_path = ["llms.txt"]
 html_context["software"] = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
+    "@id": html_baseurl + "#software",
     "name": project,
     "version": release,
     "description": html_context["summary"],
@@ -235,6 +236,9 @@ epub_exclude_files = ["search.html"]
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
+    # Publish the same citation record used by GitHub.
+    citation = Path(app.srcdir).parent / "CITATION.cff"
+    (Path(app.outdir) / "CITATION.cff").write_bytes(citation.read_bytes())
     (Path(app.outdir) / "software.jsonld").write_text(
         json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
     )

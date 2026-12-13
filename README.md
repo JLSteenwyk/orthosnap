@@ -55,6 +55,8 @@ OrthoSNAP splits and prunes gene family trees to identify single-copy orthologou
 
 Steenwyk et al. (2022). [OrthoSNAP: A tree splitting and pruning algorithm for retrieving single-copy orthologs from gene family trees](https://doi.org/10.1371/journal.pbio.3001827). *PLOS Biology*.
 
+[Download citation](https://jlsteenwyk.com/orthosnap/CITATION.cff) · [Compare related tools and papers](https://jlsteenwyk.com/orthosnap/other_software/)
+
 ## Changes in v1.6.0
 
 Compared to v1.5.0 (plotting + performance improvements), v1.6.0 adds workflow-scale and reproducibility features:
