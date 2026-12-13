@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>OrthoSNAP</title>
+  <path fill="#124e5b" stroke="#fff" stroke-linejoin="round"
+        d="M16 1 20 5 27 2 26 10 31 12 28 17 31 24 24 24 23 31 16 27 10 31 8 25 1 26 5 18 1 13 7 11 6 4 13 6Z"/>
+  <path fill="#fff" transform="rotate(-10 16 16)"
+        d="M23 8H13L9 12V17L18 19V21H9V25H19L23 21V16L14 14V12H23Z"/>
+</svg>

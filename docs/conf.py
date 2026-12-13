@@ -111,7 +111,7 @@ html_context["software"] = {
     "subjectOf": {"@type": "DigitalDocument", "url": html_baseurl + "llms.txt"},
 }
 
-html_favicon = "_static/img/logo_no_subtext.png"
+html_favicon = "_static/img/orthosnap-icon.svg"
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
