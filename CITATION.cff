@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use OrthoSNAP, please cite the paper below."
+title: OrthoSNAP
+type: software
+authors:
+  - family-names: Steenwyk
+    given-names: Jacob L.
+  - family-names: Buida
+    given-names: Thomas J.
+    name-suffix: III
+repository-code: "https://github.com/JLSteenwyk/orthosnap"
+url: "https://jlsteenwyk.com/orthosnap/"
+license: MIT
+abstract: "OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics."
+keywords:
+  - phylogenomics
+  - orthology
+  - gene family trees
+  - single-copy orthologs
+preferred-citation:
+  type: article
+  title: "OrthoSNAP: A tree splitting and pruning algorithm for retrieving single-copy orthologs from gene family trees"
+  authors:
+    - family-names: Steenwyk
+      given-names: Jacob L.
+    - family-names: Goltz
+      given-names: Dayna C.
+    - family-names: Buida
+      given-names: Thomas J.
+      name-suffix: III
+    - family-names: Li
+      given-names: Yuanning
+    - family-names: Shen
+      given-names: Xing-Xing
+    - family-names: Rokas
+      given-names: Antonis
+  journal: PLOS Biology
+  year: 2022
+  doi: "10.1371/journal.pbio.3001827"
