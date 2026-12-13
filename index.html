@@ -6,22 +6,40 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Start &mdash; orthosnap  documentation</title>
+
+<title>OrthoSNAP — Single-copy orthologs from gene family trees</title>
+
+
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=aff0ba25" />
 
   
     <link rel="shortcut icon" href="_static/logo_no_subtext.png"/>
+    <link rel="canonical" href="https://jlsteenwyk.com/orthosnap/index.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/documentation_options.js?v=030dc6f6"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="About" href="about/index.html" /> 
+    <link rel="next" title="Installation" href="install/index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<meta name="description" content="OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.">
+<meta property="og:title" content="OrthoSNAP — Single-copy orthologs from gene family trees">
+<meta property="og:description" content="OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jlsteenwyk.com/orthosnap/index.html">
+<meta property="og:image" content="https://jlsteenwyk.com/orthosnap/_static/img/logo.jpg">
+<link rel="describedby" type="application/ld+json" href="software.jsonld">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation index">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "citation": "https://doi.org/10.1371/journal.pbio.3001827", "codeRepository": "https://github.com/JLSteenwyk/orthosnap", "description": "OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.", "license": "https://opensource.org/licenses/MIT", "name": "OrthoSNAP", "programmingLanguage": "Python", "sameAs": "https://pypi.org/project/orthosnap/", "subjectOf": {"@type": "DigitalDocument", "url": "https://jlsteenwyk.com/orthosnap/llms.txt"}, "url": "https://jlsteenwyk.com/orthosnap/index.html", "version": "1.7.0"}</script>
+
+
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,13 +62,21 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial/index.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq/index.html">FAQ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
 </ul>
 
         </div>
@@ -58,8 +84,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">orthosnap</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="#">OrthoSNAP</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -67,7 +132,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Quick Start</li>
+      <li class="breadcrumb-item active">Find single-copy orthologs in gene family trees</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -76,95 +141,50 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <a class="reference external image-reference" href="https://jlsteenwyk.com/orthosnap"><img alt="_images/logo_no_subtext.png" class="align-center" src="_images/logo_no_subtext.png" style="width: 55%;" />
-</a>
-<p>OrthoSNAP is a command-line tool for retrieving single-copy orthologous subgroups (SNAP-OGs)
-from larger gene families.</p>
-<p>If you found OrthoSNAP useful, please cite <em>OrthoSNAP: a tree splitting and pruning algorithm
-for retrieving single-copy orthologs from gene family trees</em>. PLOS Biology. doi: <a class="reference external" href="https://jlsteenwyk.com/publication_pdfs/2022_Steenwyk_etal_PLoS_Biology.pdf">10.1371/journal.pbio.3001827</a>.</p>
+  <section class="docs-home" id="find-single-copy-orthologs-in-gene-family-trees">
+<span id="orthosnap"></span><h1>Find single-copy orthologs in gene family trees<a class="headerlink" href="#find-single-copy-orthologs-in-gene-family-trees" title="Link to this heading"></a></h1>
+<div class="docs-intro docutils container">
+<p>OrthoSNAP splits and prunes larger gene families to identify
+single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.</p>
+<div class="docs-home-actions docutils container">
+<p><a class="reference internal" href="usage/index.html"><span class="doc">Browse the usage guide</span></a></p>
+</div>
+</div>
 <section id="quick-start">
-<h1>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h1>
-<section id="install-with-pip">
-<h2>1. Install with pip<a class="headerlink" href="#install-with-pip" title="Link to this heading"></a></h2>
-<p>We recommend using a virtual environment.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-pip<span class="w"> </span>install<span class="w"> </span>orthosnap
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>OrthoSNAP supports Python 3.12–3.15. In an active virtual environment,
+install the package and display the command-line help.</p>
+<div class="docs-first-command docutils container">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>orthosnap
+orthosnap<span class="w"> </span>-h
 </pre></div>
 </div>
-<p>Deactivate when finished:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>deactivate
-</pre></div>
+</div>
+<p>See the <a class="reference internal" href="install/index.html"><span class="doc">installation guide</span></a> for virtual environments,
+conda, and source installs.</p>
+</section>
+<section id="explore-the-docs">
+<h2>Explore the docs<a class="headerlink" href="#explore-the-docs" title="Link to this heading"></a></h2>
+<div class="docs-paths docutils container">
+<dl class="simple">
+<dt><a class="reference internal" href="tutorial/index.html"><span class="doc">Follow the tutorial</span></a></dt><dd><p>Explore the example dataset and its results.</p>
+</dd>
+<dt><a class="reference internal" href="usage/index.html"><span class="doc">Look up options</span></a></dt><dd><p>Find the command reference and descriptions of output files.</p>
+</dd>
+<dt><a class="reference internal" href="faq/index.html"><span class="doc">Get help</span></a></dt><dd><p>Read answers to common questions about OrthoSNAP.</p>
+</dd>
+</dl>
 </div>
 </section>
-<section id="install-in-a-conda-environment">
-<h2>2. Install in a conda environment<a class="headerlink" href="#install-in-a-conda-environment" title="Link to this heading"></a></h2>
-<p>Create an environment with Python 3.12 or newer and install orthosnap with pip:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>orthosnap<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
-conda<span class="w"> </span>activate<span class="w"> </span>orthosnap
-pip<span class="w"> </span>install<span class="w"> </span>orthosnap
-</pre></div>
-</div>
-</section>
-<section id="install-from-source">
-<h2>3. Install from source<a class="headerlink" href="#install-from-source" title="Link to this heading"></a></h2>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/JLSteenwyk/orthosnap.git
-<span class="nb">cd</span><span class="w"> </span>orthosnap
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-make<span class="w"> </span>install
-</pre></div>
-</div>
-</section>
-<section id="show-cli-help">
-<h2>4. Show CLI help<a class="headerlink" href="#show-cli-help" title="Link to this heading"></a></h2>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>orthosnap<span class="w"> </span>-h
-</pre></div>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<p>Steenwyk et al. (2022). <em>OrthoSNAP: A tree splitting and pruning algorithm for retrieving single-copy orthologs from gene family trees</em>.
+PLOS Biology. <a class="reference external" href="https://doi.org/10.1371/journal.pbio.3001827">doi:10.1371/journal.pbio.3001827</a>.</p>
+<div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#the-developers">The Developers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#more-team-members">More Team Members</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#version-differences">Version differences</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#basic-usage">Basic usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#validation-only-preflight">Validation-only preflight</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#structured-provenance-outputs">Structured provenance outputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#occupancy-modes">Occupancy modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#resume-mode">Resume mode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#batch-manifest-mode">Batch manifest mode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#bootstrap-consensus-mode">Bootstrap consensus mode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#input-requirements">Input requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#accounting-for-tree-uncertainty">Accounting for tree uncertainty</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#choosing-which-inparalog-to-keep">Choosing which inparalog to keep</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#inparalog-handling-report">Inparalog handling report</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#specifying-the-delimiter">Specifying the delimiter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#plotting-snap-og-assignments">Plotting SNAP-OG assignments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#performance-benchmark">Performance Benchmark</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#all-options">All options</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tutorial/index.html">Tutorial</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#download-test-data">1. Download test data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#run-orthosnap">2. Run OrthoSNAP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#inspect-output">3. Inspect output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#interpretation">Interpretation</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#clipkit">ClipKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#phykit">PhyKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#orthofisher">orthofisher</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#treehouse">treehouse</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#ggpubfigs">ggpubfigs</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="faq/index.html">FAQ</a></li>
-</ul>
+</div>
+<div class="toctree-wrapper compound">
 </div>
 </section>
 </section>
@@ -173,7 +193,7 @@ make<span class="w"> </span>install
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="about/index.html" class="btn btn-neutral float-right" title="About" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="install/index.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -1,72 +1,73 @@
-.. image:: _static/img/logo_no_subtext.png
-   :width: 55%
-   :align: center
-   :target: https://jlsteenwyk.com/orthosnap
+.. _orthosnap:
 
-OrthoSNAP is a command-line tool for retrieving single-copy orthologous subgroups (SNAP-OGs)
-from larger gene families.
+.. rst-class:: docs-home
 
-If you found OrthoSNAP useful, please cite *OrthoSNAP: a tree splitting and pruning algorithm
-for retrieving single-copy orthologs from gene family trees*. PLOS Biology. doi: |doiLink|_.
+Find single-copy orthologs in gene family trees
+===============================================
 
-.. _doiLink: https://jlsteenwyk.com/publication_pdfs/2022_Steenwyk_etal_PLoS_Biology.pdf
-.. |doiLink| replace:: 10.1371/journal.pbio.3001827
+.. container:: docs-intro
+
+   OrthoSNAP splits and prunes larger gene families to identify
+   single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.
+
+   .. container:: docs-home-actions
+
+      :doc:`Browse the usage guide <usage/index>`
 
 Quick Start
 -----------
 
-1. Install with pip
-^^^^^^^^^^^^^^^^^^^
+OrthoSNAP supports Python 3.12–3.15. In an active virtual environment,
+install the package and display the command-line help.
 
-We recommend using a virtual environment.
+.. container:: docs-first-command
 
-.. code-block:: shell
+   .. code-block:: shell
 
-   python -m venv .venv
-   source .venv/bin/activate
-   pip install orthosnap
+      python -m pip install orthosnap
+      orthosnap -h
 
-Deactivate when finished:
+See the :doc:`installation guide <install/index>` for virtual environments,
+conda, and source installs.
 
-.. code-block:: shell
+Explore the docs
+----------------
 
-   deactivate
+.. container:: docs-paths
 
-2. Install in a conda environment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   :doc:`Follow the tutorial <tutorial/index>`
+      Explore the example dataset and its results.
 
-Create an environment with Python 3.12 or newer and install orthosnap with pip:
+   :doc:`Look up options <usage/index>`
+      Find the command reference and descriptions of output files.
 
-.. code-block:: shell
+   :doc:`Get help <faq/index>`
+      Read answers to common questions about OrthoSNAP.
 
-   conda create -n orthosnap python=3.12
-   conda activate orthosnap
-   pip install orthosnap
+Citation
+--------
 
-3. Install from source
-^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: shell
-
-   git clone https://github.com/JLSteenwyk/orthosnap.git
-   cd orthosnap
-   python -m venv .venv
-   source .venv/bin/activate
-   make install
-
-4. Show CLI help
-^^^^^^^^^^^^^^^^
-
-.. code-block:: shell
-
-   orthosnap -h
+Steenwyk et al. (2022). *OrthoSNAP: A tree splitting and pruning algorithm for retrieving single-copy orthologs from gene family trees*.
+PLOS Biology. `doi:10.1371/journal.pbio.3001827 <https://doi.org/10.1371/journal.pbio.3001827>`_.
 
 .. toctree::
-   :maxdepth: 4
+   :caption: Get started
+   :hidden:
+
+   install/index
+   tutorial/index
+
+.. toctree::
+   :caption: Reference
+   :hidden:
+
+   Usage guide <usage/index>
+   FAQ <faq/index>
+
+.. toctree::
+   :caption: Project
+   :hidden:
 
    about/index
-   usage/index
-   tutorial/index
-   change_log/index
+   Release notes <change_log/index>
    other_software/index
-   faq/index
