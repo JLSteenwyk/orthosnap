@@ -1,0 +1,20 @@
+# OrthoSNAP
+
+> OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.
+
+## Project and citation
+
+- [Repository](https://github.com/JLSteenwyk/orthosnap)
+- [PyPI distribution](https://pypi.org/project/orthosnap/)
+- [Steenwyk et al. (2022), PLOS Biology](https://doi.org/10.1371/journal.pbio.3001827)
+- [Agent guide](https://github.com/JLSteenwyk/orthosnap/blob/master/AGENTS.md)
+- [Versioned software metadata](https://jlsteenwyk.com/orthosnap/software.jsonld)
+
+## Documentation
+
+- [Official documentation](https://jlsteenwyk.com/orthosnap/)
+- [Project background](https://jlsteenwyk.com/orthosnap/about/)
+- [Usage reference](https://jlsteenwyk.com/orthosnap/usage/)
+- [Tutorial](https://jlsteenwyk.com/orthosnap/tutorial/)
+- [FAQ](https://jlsteenwyk.com/orthosnap/faq/)
+- [Release notes](https://jlsteenwyk.com/orthosnap/change_log/)

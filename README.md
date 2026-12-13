@@ -1,6 +1,10 @@
+# OrthoSNAP — Single-copy orthologs from gene family trees
+
+OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.
+
 <p align="center">
   <a href="https://github.com/jlsteenwyk/orthosnap">
-    <img src="https://raw.githubusercontent.com/JLSteenwyk/orthosnap/master/docs/_static/img/logo.jpg" alt="Logo" width="400">
+    <img src="https://raw.githubusercontent.com/JLSteenwyk/orthosnap/master/docs/_static/img/logo.jpg" alt="OrthoSNAP logo" width="400">
   </a>
   <p align="center">
     <a href="https://jlsteenwyk.com/orthosnap/">Docs</a>
@@ -41,17 +45,17 @@
     </p>
 </p>
 
-OrthoSNAP is a tree splitting and pruning tool for retrieving single-copy orthologous subgroups (SNAP-OGs) from larger gene families.
+[Documentation](https://jlsteenwyk.com/orthosnap/) · [Usage](https://jlsteenwyk.com/orthosnap/usage/) · [Tutorial](https://jlsteenwyk.com/orthosnap/tutorial/) · [FAQ](https://jlsteenwyk.com/orthosnap/faq/) · [Release notes](https://jlsteenwyk.com/orthosnap/change_log/)
 
-If you found OrthoSNAP useful, please cite:
-*OrthoSNAP: a tree splitting and pruning algorithm for retrieving single-copy orthologs from gene family trees*. Steenwyk et al. 2022, PLOS Biology. DOI: [10.1371/journal.pbio.3001827](https://jlsteenwyk.com/publication_pdfs/2022_Steenwyk_etal_PLoS_Biology.pdf).
+## Resources for agents
 
----
+[Agent guide](https://github.com/JLSteenwyk/orthosnap/blob/master/AGENTS.md) · [Documentation index](https://github.com/JLSteenwyk/orthosnap/blob/master/docs/llms.txt) · [Software metadata](https://jlsteenwyk.com/orthosnap/software.jsonld)
 
-Full usage documentation and tutorial:
-[https://jlsteenwyk.com/orthosnap/](https://jlsteenwyk.com/orthosnap/)
+## How to cite OrthoSNAP
 
-## What's new in v1.6.0
+Steenwyk et al. (2022). [OrthoSNAP: A tree splitting and pruning algorithm for retrieving single-copy orthologs from gene family trees](https://doi.org/10.1371/journal.pbio.3001827). *PLOS Biology*.
+
+## Changes in v1.6.0
 
 Compared to v1.5.0 (plotting + performance improvements), v1.6.0 adds workflow-scale and reproducibility features:
 
