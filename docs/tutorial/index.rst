@@ -57,6 +57,7 @@ If `-ps` is used, an additional plot file is produced:
    fake_orthologous_group_of_genes.faa.orthosnap.subgroups.png
 
 .. image:: ../_static/img/dataset_orthosnap.png
+   :alt: Gene family tree of five species with five single-copy subgroups, orthosnap.0 to orthosnap.4, shaded in blue.
    :width: 100%
    :align: center
    :target: https://jlsteenwyk.com/orthosnap

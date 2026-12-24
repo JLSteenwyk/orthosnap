@@ -4,13 +4,14 @@
 FAQ
 ===
 
-**Is there a website application of OrthoSNAP?**
+Is there a website application of OrthoSNAP?
+--------------------------------------------
 
 Currently, OrthoSNAP is a command-line tool.
 
-|
 
-**I am having trouble installing OrthoSNAP. What should I do?**
+I am having trouble installing OrthoSNAP. What should I do?
+-----------------------------------------------------------
 
 Please install OrthoSNAP using a virtual environment as directed
 in the installation instructions. If you are still running into

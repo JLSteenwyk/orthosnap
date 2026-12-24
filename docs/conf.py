@@ -83,10 +83,10 @@ html_context = {
     "page_summaries": {
         "other_software/index": "What is a SNAP-OG? Compare the OrthoSNAP and orthofisher papers and distinguish single-copy subgroups from gene family copy numbers.",
         "about/index": "The background of OrthoSNAP, its developers, and the motivation for studying single-copy orthologous subgroups.",
-        "usage/index": "Reference documentation for the OrthoSNAP command-line interface.",
+        "usage/index": "Look up every OrthoSNAP argument, including input trees and FASTA files, support and occupancy thresholds, and inparalog handling.",
         "tutorial/index": "The official OrthoSNAP tutorial and example data for the software by Steenwyk and colleagues.",
         "install/index": "Python requirements and installation options for the orthosnap package.",
-        "change_log/index": "OrthoSNAP release history, version-specific changes, and bug fixes.",
+        "change_log/index": "OrthoSNAP release history, with version-specific changes, new options, supported Python versions and bug fixes.",
         "faq/index": "Frequently asked questions about OrthoSNAP and single-copy orthologous subgroups.",
     },
     "site_url": html_baseurl,
@@ -103,7 +103,7 @@ html_context["software"] = {
     "name": project,
     "version": release,
     "description": html_context["summary"],
-    "url": html_baseurl + "index.html",
+    "url": html_baseurl,
     "codeRepository": html_context["repository"],
     "programmingLanguage": "Python",
     "license": "https://opensource.org/licenses/MIT",
@@ -233,6 +233,18 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def public_url(app, uri):
+    """Return the address other sites link to, which leaves out index.html."""
+    if uri == "index.html" or uri.endswith("/index.html"):
+        uri = uri.removesuffix("index.html")
+    return app.config.html_baseurl + uri
+
+
+def use_public_url(app, pagename, templatename, context, doctree):
+    if pagename in app.env.found_docs:
+        context["pageurl"] = public_url(app, app.builder.get_target_uri(pagename))
+
+
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
@@ -246,13 +258,14 @@ def write_discovery_files(app, exception):
     for doc in sorted(app.env.found_docs):
         uri = app.builder.get_target_uri(doc)
         entry = ElementTree.SubElement(urls, "url")
-        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+        ElementTree.SubElement(entry, "loc").text = public_url(app, uri)
     ElementTree.ElementTree(urls).write(
         Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
     )
 
 
 def setup(app):
+    app.connect("html-page-context", use_public_url)
     app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
     # Only the hosted docs should load the shared GA4 configuration.
