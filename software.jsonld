@@ -5,7 +5,7 @@
   "name": "OrthoSNAP",
   "version": "1.7.0",
   "description": "OrthoSNAP splits and prunes gene family trees to identify single-copy orthologous subgroups (SNAP-OGs) for phylogenomics.",
-  "url": "https://jlsteenwyk.com/orthosnap/index.html",
+  "url": "https://jlsteenwyk.com/orthosnap/",
   "codeRepository": "https://github.com/JLSteenwyk/orthosnap",
   "programmingLanguage": "Python",
   "license": "https://opensource.org/licenses/MIT",

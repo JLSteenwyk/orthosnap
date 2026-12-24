@@ -26,13 +26,10 @@ and `Thomas J. Buida III <https://tjbiii.com/>`_.
 
 |GoogleScholarSteenwyk| |GitHubSteenwyk| |TwitterSteenwyk| 
 
-`Jacob L. Steenwyk <https://jlsteenwyk.com/>`_ is a Howard Hughes Medical Institute
-Gilliam fellow in the `Antonis Rokas Laboratory <https://lab.vanderbilt.edu/rokaslab/>`_ at
-`Vanderbilt University <https://www.vanderbilt.edu/>`_. His research foci include understanding 
-the parameters that influence genome stability, the genomics of microbial domestication, and 
-the evolution of pathogenicity. Beyond research, Steenwyk aims to make education more accessible 
-through diverse avenues of community engagement. Find out more information at his 
-`personal website <https://jlsteenwyk.com/>`_.
+`Jacob L. Steenwyk <https://jlsteenwyk.com/>`__ is an independent researcher. An
+evolutionary biologist and bioinformatician, Steenwyk studies genome evolution, evaluates
+AI for science and builds open-source research tools. Find publications, software and contact details on the
+`Steenwyk website <https://jlsteenwyk.com/>`__.
 
 .. |JLSteenwyk| image:: ../_static/img/Steenwyk.jpg 
    :width: 35%
