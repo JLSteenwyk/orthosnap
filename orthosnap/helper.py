@@ -1,6 +1,7 @@
 from collections import Counter
 from collections.abc import Mapping
 from enum import Enum
+from math import isfinite
 from bisect import bisect_left, bisect_right, insort
 import re
 import sys
@@ -814,6 +815,155 @@ def prune_subtree(all_tips: list, terms: list, newtree):
     return newtree
 
 
+class _ParentIndexedTree(Tree):
+    """Tree that finds root-to-clade paths from parent links.
+
+    ``root_with_outgroup`` searches the whole tree for the outgroup. Looking the
+    path up instead makes one rerooting proportional to the length of that path
+    while Biopython still does the rearranging.
+    """
+
+    def __init__(self, tree):
+        super().__init__(root=tree.root, rooted=tree.rooted)
+        self._parents = {}
+        stack = [self.root]
+        while stack:
+            clade = stack.pop()
+            for child in clade.clades:
+                self._parents[child] = clade
+            stack.extend(clade.clades)
+
+    def common_ancestor(self, target):
+        return target
+
+    def get_path(self, target):
+        path = []
+        while target is not self.root:
+            path.append(target)
+            target = self._parents[target]
+        path.reverse()
+        return path
+
+    def root_with_outgroup(self, outgroup, outgroup_branch_length=None):
+        changed = [self.root, *self.get_path(outgroup)]
+        super().root_with_outgroup(
+            outgroup, outgroup_branch_length=outgroup_branch_length
+        )
+        changed.append(self.root)
+        for clade in changed:
+            for child in clade.clades:
+                self._parents[child] = clade
+
+    def deepest_clade(self):
+        """Return the first deepest clade in preorder, and its depth."""
+        deepest = self.root
+        max_depth = self.root.branch_length or 0
+        stack = [(deepest, max_depth)]
+        while stack:
+            clade, depth = stack.pop()
+            if depth > max_depth:
+                deepest, max_depth = clade, depth
+            for child in reversed(clade.clades):
+                stack.append((child, depth + child.branch_length))
+        return deepest, max_depth
+
+
+def _farthest_distances(tree):
+    """Return the distance from each terminal to the clade farthest from it."""
+    preorder = []
+    stack = [tree.root]
+    while stack:
+        clade = stack.pop()
+        preorder.append(clade)
+        stack.extend(clade.clades)
+
+    # farthest distance to a clade below each clade
+    below = {}
+    for clade in reversed(preorder):
+        below[clade] = max(
+            (below[child] + child.branch_length for child in clade.clades),
+            default=0.0,
+        )
+
+    # farthest distance to a clade reached through each clade's parent
+    above = {tree.root: 0.0}
+    farthest = {}
+    for clade in preorder:
+        if clade.is_terminal():
+            farthest[clade] = above[clade]
+            continue
+        best = above[clade]
+        second = 0.0
+        best_child = None
+        for child in clade.clades:
+            distance = below[child] + child.branch_length
+            if distance > best:
+                best, second, best_child = distance, best, child
+            elif distance > second:
+                second = distance
+        for child in clade.clades:
+            other = second if child is best_child else best
+            above[child] = other + child.branch_length
+
+    return farthest
+
+
+def root_at_midpoint(tree):
+    """Midpoint root a tree in place, exactly as Biopython does but faster.
+
+    ``Tree.root_at_midpoint`` roots the tree on every tip in turn and measures
+    the depth of every clade each time, so its runtime grows with the square of
+    the number of tips. The rerootings are repeated here because they determine
+    the order of clades in the final tree. However, depths are measured only for
+    tips that can be an end of the longest path.
+    """
+    tips = tree.get_terminals()
+    root_length = tree.root.branch_length or 0
+    lengths = [
+        clade.branch_length for clade in tree.find_clades() if clade is not tree.root
+    ]
+    if (
+        any(length is None for length in lengths)
+        or not all(isfinite(n) and n >= 0 for n in (root_length, *lengths))
+        or not any(lengths)
+    ):
+        # leave unusual branch lengths to Biopython
+        tree.root_at_midpoint()
+        return tree
+
+    indexed = _ParentIndexedTree(tree)
+    indexed.root_with_outgroup(tips[0])
+    farthest = _farthest_distances(indexed)
+
+    # Distances are sums of branch lengths, and the order of the additions
+    # changes the rounding. Keep every tip that rounding could make the longest.
+    rounding = 4 * (len(lengths) + 2) * sys.float_info.epsilon
+    cutoff = max(farthest.values()) - rounding * (root_length + sum(lengths))
+
+    max_distance = 0.0
+    for tip in tips:
+        indexed.root_with_outgroup(tip)
+        if farthest[tip] < cutoff:
+            continue
+        clade, distance = indexed.deepest_clade()
+        if distance > max_distance:
+            first_end, second_end, max_distance = tip, clade, distance
+
+    indexed.root_with_outgroup(first_end)
+    remainder = 0.5 * (max_distance - (indexed.root.branch_length or 0))
+    for clade in indexed.get_path(second_end):
+        remainder -= clade.branch_length
+        if remainder < 0:
+            break
+    else:
+        raise ValueError("failed to find the midpoint of the tree")
+    indexed.root_with_outgroup(clade, outgroup_branch_length=-remainder)
+
+    tree.root = indexed.root
+    tree.rooted = True
+    return tree
+
+
 def read_input_files(tree: str, fasta: str, rooted: bool):
     """
     read input files and midpoint root tree
@@ -822,7 +972,7 @@ def read_input_files(tree: str, fasta: str, rooted: bool):
     tree = Phylo.read(tree, "newick")
 
     if not rooted:
-        tree.root_at_midpoint()
+        root_at_midpoint(tree)
 
     fasta = SeqIO.to_dict(SeqIO.parse(fasta, "fasta"))
 

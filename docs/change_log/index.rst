@@ -8,6 +8,7 @@ Major changes to OrthoSNAP are summarized here.
 
 **Unreleased**
 - orthosnap now requires Python 3.12 or newer and is tested on Python 3.12–3.15.
+- Faster midpoint rooting of large trees, with the same rooted tree as before. Runs without `-r/--rooted` spent most of their time in this step.
 
 **1.7.0**
 - Faster subgroup extraction on large and highly unbalanced trees, using an index of each subtree's tips and taxa instead of repeated traversals.

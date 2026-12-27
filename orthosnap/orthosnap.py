@@ -22,6 +22,7 @@ from .helper import (
     clone_induced_tree,
     handle_multi_copy_subtree,
     handle_single_copy_subtree,
+    root_at_midpoint,
 )
 from .helper import InparalogToKeep
 from .parser import create_parser
@@ -333,7 +334,7 @@ def _write_consensus_outputs(
         if reference_tree is None:
             reference_tree = Phylo.read(reference_tree_path, "newick")
         if not rooted:
-            reference_tree.root_at_midpoint()
+            root_at_midpoint(reference_tree)
 
     with open(tsv_path, "w", newline="") as handle:
         writer = csv.writer(handle, delimiter="\t")
@@ -518,7 +519,7 @@ def execute(
         for tree_path in tree_paths:
             tree_obj = Phylo.read(tree_path, "newick")
             if not rooted:
-                tree_obj.root_at_midpoint()
+                root_at_midpoint(tree_obj)
             extraction = _extract_subgroups(
                 tree=tree_obj,
                 fasta=fasta,
@@ -590,7 +591,7 @@ def execute(
 
     tree_obj = parsed_tree
     if not rooted:
-        tree_obj.root_at_midpoint()
+        root_at_midpoint(tree_obj)
     fasta_dict = {record.id: record for record in fasta_records}
 
     extraction = _extract_subgroups(
