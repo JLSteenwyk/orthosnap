@@ -73,3 +73,19 @@ The measured gains come primarily from compact interval-based subtree metadata,
 shared topology and parent indexes, logical inparalog pruning before any clone,
 single-pass input reuse, batched FASTA serialization, and direct construction
 of induced consensus trees.
+
+## December 27, 2026 results: midpoint rooting
+
+Runs without `-r/--rooted` first midpoint root the gene family tree. The
+benchmark above starts from a rooted tree, so it does not measure this step.
+These are medians of three complete `orthosnap -st -rih` runs on synthetic
+multi-copy gene family trees, alternating the two versions on one 4-core Linux
+machine with Python 3.13 and Biopython 1.89.
+
+| Tips | Before | After | Speedup |
+| ---: | ---: | ---: | ---: |
+| 201 | 0.26 s | 0.22 s | 1.2× |
+| 1,177 | 1.62 s | 0.25 s | 6.5× |
+| 4,659 | 24.0 s | 0.38 s | 64× |
+
+All output files were byte-identical.

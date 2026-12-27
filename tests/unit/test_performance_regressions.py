@@ -1,6 +1,8 @@
 from collections import Counter
 from copy import deepcopy
+from io import StringIO
 from pathlib import Path
+from random import Random
 from unittest.mock import patch
 
 import pytest
@@ -11,11 +13,13 @@ from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
 from orthosnap.helper import (
+    _ParentIndexedTree,
     InparalogToKeep,
     build_subtree_taxa_cache,
     clone_induced_tree,
     handle_multi_copy_subtree,
     handle_single_copy_subtree,
+    root_at_midpoint,
 )
 from orthosnap.orthosnap import _extract_subgroups, main
 
@@ -297,3 +301,87 @@ def test_induced_clone_matches_sequential_pruning(selection):
 
     induced = clone_induced_tree(tree, keep_tips)
     assert induced.format("newick") == sequential.format("newick")
+
+
+def _describe(clade):
+    """Return every attribute that rerooting can change, in clade order."""
+    return (
+        clade.name,
+        clade.branch_length,
+        clade.confidence,
+        [_describe(child) for child in clade.clades],
+    )
+
+
+def _random_tree(rng, tip_count, draw_length):
+    clades = [
+        Clade(name=f"taxon{index}|gene", branch_length=draw_length())
+        for index in range(tip_count)
+    ]
+    while len(clades) > 3:
+        size = min(rng.choice([2, 2, 2, 3, 4]), len(clades) - 1)
+        children = [clades.pop(rng.randrange(len(clades))) for _ in range(size)]
+        clades.append(
+            Clade(
+                branch_length=draw_length(),
+                clades=children,
+                confidence=rng.randint(0, 100),
+            )
+        )
+    if rng.random() < 0.5:
+        clades = [clades[0], Clade(branch_length=draw_length(), clades=clades[1:])]
+    return Tree(root=Clade(clades=clades, branch_length=rng.choice([None, 0.3])))
+
+
+@pytest.mark.parametrize("length_type", ["continuous", "tied", "tiny", "with_zeros"])
+def test_root_at_midpoint_matches_biopython(length_type):
+    rng = Random(length_type)
+    draw_length = {
+        "continuous": lambda: rng.expovariate(5),
+        # equal sums that differ only by rounding, so several tips tie
+        "tied": lambda: rng.choice([0.1, 0.2, 0.3]),
+        "tiny": lambda: rng.choice([1e-9, 1.0, 1e-6]),
+        "with_zeros": lambda: rng.choice([0.0, 0.0, 0.7, 0.1]),
+    }[length_type]
+
+    for _ in range(60):
+        tree = _random_tree(rng, rng.randint(4, 40), draw_length)
+        # Biopython cannot root a tree without any length
+        tree.root.clades[0].branch_length = 0.5
+        expected = deepcopy(tree)
+        expected.root_at_midpoint()
+
+        root_at_midpoint(tree)
+
+        assert _describe(tree.root) == _describe(expected.root)
+        assert tree.rooted == expected.rooted
+
+
+def test_root_at_midpoint_matches_biopython_on_sample_tree():
+    tree = Phylo.read(SAMPLE_TREE, "newick")
+    expected = deepcopy(tree)
+    expected.root_at_midpoint()
+
+    root_at_midpoint(tree)
+
+    assert _describe(tree.root) == _describe(expected.root)
+
+
+def test_root_at_midpoint_leaves_unusual_lengths_to_biopython():
+    tree = Phylo.read(StringIO("((A|1:1,B|1:-0.5):1,C|1:2,D|1:1);"), "newick")
+    with patch.object(Tree, "root_at_midpoint") as biopython_rooting:
+        root_at_midpoint(tree)
+    biopython_rooting.assert_called_once_with()
+
+
+def test_root_at_midpoint_measures_few_depths():
+    rng = Random(0)
+    tree = _random_tree(rng, 200, lambda: rng.expovariate(5))
+    with patch.object(
+        _ParentIndexedTree,
+        "deepest_clade",
+        autospec=True,
+        side_effect=_ParentIndexedTree.deepest_clade,
+    ) as deepest_clade:
+        root_at_midpoint(tree)
+    assert deepest_clade.call_count == 2
